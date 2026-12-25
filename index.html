@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4a35">
+<meta name="referrer" content="no-referrer">
+<title>Tschau Sepp</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="start" hidden>
+  <h1>Tschau Sepp</h1>
+  <p id="startText"></p>
+  <form id="startForm">
+    <label for="nameFeld">Dein Name</label>
+    <input id="nameFeld" maxlength="16" required autocomplete="given-name">
+    <button class="haupt" id="startKnopf"></button>
+  </form>
+</main>
+<main id="tisch" hidden>
+  <header>
+    <div><strong id="gegner"></strong> <span id="gegnerZahl"></span></div>
+    <button id="stand" aria-label="Spielstand und Menü"></button>
+  </header>
+  <div id="gegnerKarten" aria-hidden="true"></div>
+  <section id="mitte">
+    <button id="stapel" aria-label="Vom Stapel ziehen"></button>
+    <div id="ablage"></div>
+  </section>
+  <div id="wunsch"></div>
+  <p id="ereignis" aria-live="polite"></p>
+  <p id="status" aria-live="polite"></p>
+  <section id="hand" aria-label="Deine Karten"></section>
+  <footer>
+    <button class="ruf" data-ruf="tschau" aria-pressed="false">Tschau!</button>
+    <button class="ruf" data-ruf="sepp" aria-pressed="false">Sepp!</button>
+    <button class="haupt" id="aktion"></button>
+  </footer>
+</main>
+<div id="meldung" role="status" hidden></div>
+<dialog id="farbwahl"><h2>Welche Farbe wünschst du?</h2><div id="farben"></div><button class="leise" data-zu>Abbrechen</button></dialog>
+<dialog id="menue">
+  <h2>Menü</h2>
+  <p id="menueStand"></p>
+  <button class="haupt" id="einladen">Einladung senden</button>
+  <button class="leise" id="eigenerLink">Mein eigener Link (Backup)</button>
+  <details><summary>Regeln</summary><ul>
+    <li>Gleiche Farbe oder gleicher Wert passt.</li>
+    <li>Kannst oder willst du nicht legen: 1 Karte ziehen, dann legen oder weitergeben.</li>
+    <li><b>7:</b> Der andere zieht 2 und ist den Zug los. Mit einer 7 gibt er weiter, dann sind es 4, 6, 8.</li>
+    <li><b>8, Banner, Ass:</b> Du legst nochmals.</li>
+    <li><b>Under:</b> Passt immer, ausser wenn du wegen einer 7 ziehen musst. Du wünschst eine Farbe.</li>
+    <li>Vor der zweitletzten Karte «Tschau!», vor der letzten «Sepp!» drücken. Vergessen: 2 Strafkarten.</li>
+    <li>Wer verliert, beginnt die nächste Runde.</li>
+  </ul></details>
+  <button class="leise" data-zu>Zurück zum Spiel</button>
+</dialog>
+<script src="config.js"></script>
+<script src="spiel.js"></script>
+<script src="karten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
